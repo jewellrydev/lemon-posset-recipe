@@ -1,9 +1,12 @@
-import os
+from pathlib import Path
 
-ENTRY = "Warm 300ml cream + 75g sugar, whisk in 1 lemon's juice off the heat, chill 3h in espresso cups: the acid sets it to silk — a £14 hotel posset for pennies."
+line = (
+    "Lemon posset: simmer 600ml cream + 150g sugar 3 min, whisk in juice of "
+    "2 lemons, chill 4h in small cups — the acid sets it silky, like a £14 hotel dessert."
+)
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(ENTRY)
-print(ENTRY)
-print(len(ENTRY))
+out = Path("/output/entry.txt")
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(line + "\n", encoding="utf-8")
+print(line)
+print(len(line))
